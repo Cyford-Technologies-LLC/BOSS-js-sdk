@@ -32,7 +32,7 @@
     // Bump alongside the git tag/CHANGELOG entry on every release - sent as X-Client-Version
     // on fetch-based requests so BOSS can see which SDK version is actually in use (BOSS
     // project 43 feature #113). Single source of truth - sdk.version below reads this too.
-    var SDK_VERSION = '0.5.1';
+    var SDK_VERSION = '0.5.2';
     var readyCallbacks = [];
     var isReady = false;
 
@@ -645,6 +645,22 @@
         // setting data-modules to a list that excludes "auto" before loading.
         if (config.modules.indexOf('auto') !== -1 || config.modules.indexOf('tracking') !== -1) {
             sdk.track.visitor({});
+
+            // Load pixel-boot.js (GA4 + Meta Pixel + fingerprint) when a
+            // company_id is provided via data-company-id on the script tag.
+            // pixel-boot.js is a served IIFE that handles its own consent gate
+            // and CSP requirements - this SDK only needs to inject the script tag.
+            if (config.companyId) {
+                var pixelSrc = config.baseUrl + '/crm/pixel-boot.js?company_id='
+                    + encodeURIComponent(config.companyId);
+                if (config.orgId) {
+                    pixelSrc += '&org_id=' + encodeURIComponent(config.orgId);
+                }
+                var ps = document.createElement('script');
+                ps.async = true;
+                ps.src = pixelSrc;
+                document.head.appendChild(ps);
+            }
         }
     }
 
