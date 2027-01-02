@@ -20,6 +20,18 @@ regardless of where the source lives, and there's little reason to gate it
 behind the main repo's access - see `www/dev-clients/README.md` there for the
 full cross-cutting decisions this was planned against.
 
+## Server client (Node 18+)
+
+`src/server.js` manages email domains, Cloudflare DNS, delivery results and sending with a signed client
+(the same calls as the PHP SDK). It needs the client secret, so run it on a server only - never in a browser.
+
+```js
+const { createBossServer } = require('@zeroai/boss-js-sdk/src/server.js');
+const boss = createBossServer({ clientId: process.env.BOSS_CLIENT_ID, clientSecret: process.env.BOSS_CLIENT_SECRET });
+const plan = await boss.dns.emailSetup('example.com');          // shows the changes
+await boss.dns.emailSetup('example.com', plan.plan_id);         // applies them
+```
+
 ## External Store Configuration (0.5.1)
 
 Set `data-client-id` to the registered store API client key, `data-org-id` to

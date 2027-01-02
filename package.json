@@ -9,7 +9,7 @@
     "dist"
   ],
   "scripts": {
-    "test": "node --test test/embed.test.js test/chat.test.js test/bootstrap.test.js"
+    "test": "node --test test/embed.test.js test/chat.test.js test/bootstrap.test.js test/server.test.js"
   },
   "devDependencies": {
     "jsdom": "^25.0.1"
