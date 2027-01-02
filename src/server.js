@@ -90,6 +90,13 @@ function createBossServer({ clientId, clientSecret, baseUrl = 'https://zeroaibos
       changes: (q) => get('/dns/changes', q),
       emailSetup: (domain, planId, data) => send('POST', '/dns/email-setup', { domain, ...(planId ? { plan_id: planId } : {}), ...data }),
     },
+    armor: {
+      validateEmail: (data) => send('POST', '/armor/email/validate', data),
+      validatePhone: (data) => send('POST', '/armor/phone/validate', data),
+      validateIp: (ip, data) => send('POST', '/armor/ip/validate', { ip, ...data }),
+      options: () => get('/armor/options'),
+      usage: () => get('/armor/usage'),
+    },
     communications: {
       sendEmail: (data, idempotencyKey) => send('POST', '/communications/email', data, idempotencyKey),
     },
